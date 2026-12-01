@@ -35,7 +35,7 @@ export const DEFAULT_DESCRIPTION =
   'DeArte is a B2B lab-grown diamond jewellery manufacturer supplying rings, earrings, pendants, bracelets and bridal sets to retailers and brands. Browse the wholesale catalogue, build custom orders and request a trade account.';
 
 /** Absolute OG/Twitter card image. Lives in /public so it never gets a build hash. */
-export const DEFAULT_OG_IMAGE = '/og-image.png';
+export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 export const DEFAULT_OG_IMAGE_WIDTH = 1200;
 export const DEFAULT_OG_IMAGE_HEIGHT = 630;
 

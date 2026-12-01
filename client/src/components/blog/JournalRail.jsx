@@ -7,7 +7,7 @@ import { cdnImage, formatDate } from '../../utils/formatters';
 // Stock photos are cropped to fill the card; DeArte's own product shots sit on
 // white and are shown whole, so a ring is never cut in half.
 export function PostImage({ asset, credit, alt, className = '', eager = false }) {
-  const src = cdnImage(asset?.secureUrl, 1200) || '/og-image.png';
+  const src = cdnImage(asset?.secureUrl, 1200) || '/og-image.jpg';
   const isPhoto = credit?.source === 'Pexels';
   return (
     <img
