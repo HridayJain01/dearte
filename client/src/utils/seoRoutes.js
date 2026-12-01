@@ -11,11 +11,13 @@
  * would actually search for rather than with the brand name.
  */
 
+import { LANDING_PAGES } from '../data/seoLandingPages.js';
+
 export const ROUTE_SEO = {
   '/': {
-    title: 'DeArte Jewellery — Lab-Grown Diamond Jewellery Manufacturer',
+    title: 'De Arté Jewels | Lab-Grown Diamond Jewellery Manufacturer',
     description:
-      'B2B manufacturer of lab-grown diamond jewellery. Wholesale rings, earrings, pendants, bracelets and bridal sets in 9K, 14K and 18K gold for retail buyers.',
+      'Lab-grown diamond jewellery manufacturer and wholesaler in Navi Mumbai since 2007. Rings, earrings, pendants and bracelets in 9K–18K gold for retailers.',
     priority: 1.0,
     changefreq: 'weekly',
   },
@@ -148,6 +150,17 @@ export const ROUTE_SEO = {
     changefreq: 'yearly',
   },
 };
+
+// The search landing pages (src/data/seoLandingPages.js) join the table, so they
+// get the same <Seo> tags, static shell and sitemap entry as every other page.
+for (const page of LANDING_PAGES) {
+  ROUTE_SEO[`/${page.slug}`] = {
+    title: page.title,
+    description: page.description,
+    priority: 0.8,
+    changefreq: 'monthly',
+  };
+}
 
 /**
  * Paths that belong in the sitemap and deserve a prerendered HTML shell.

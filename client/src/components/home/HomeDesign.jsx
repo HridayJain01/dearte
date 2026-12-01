@@ -91,7 +91,7 @@ export function HeroNecklace({ banners = [] }) {
           {/* The page's one <h1> keeps the words buyers search for; the display
               line is the design's headline. */}
           <h1 id="home-hero-title" className={`${CAPS} text-[11.5px] text-[var(--color-text-muted)] sm:text-[12.5px]`}>
-            Lab-grown diamond jewellery for retailers
+            Lab-grown diamond jewellery manufacturer &amp; wholesaler · Navi Mumbai
           </h1>
           <p className="mt-4 font-serif text-[3rem] font-light leading-none tracking-[-0.01em] text-[var(--color-primary)] sm:text-[clamp(3rem,6vw,4.25rem)]">
             Brilliance, <em>grown.</em>
@@ -813,6 +813,38 @@ export function ApplyBand({ whatsapp }) {
             )}
           </div>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ── Search section: what we are, in the words buyers search with ─────────── */
+
+export function SearchSection({ faq, links }) {
+  return (
+    <section className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-20 lg:py-24" aria-labelledby="search-section-title">
+      <div className="page-shell">
+        <div className="max-w-[900px]">
+          <h2 id="search-section-title" className={`${SERIF} text-[2rem] leading-[1.05] text-[var(--color-primary)] sm:text-[2.75rem] lg:text-[3.25rem]`}>
+            Lab-grown diamond jewellery manufacturer &amp; wholesaler in Navi Mumbai
+          </h2>
+          <p className="mt-5 text-base leading-[1.8] sm:text-[17px]">
+            De Arté Jewels designs and manufactures lab-grown diamond jewellery in Navi Mumbai and supplies it wholesale
+            to jewellery retailers in Mumbai and across India. Since 2007 we have made rings, earrings, pendants, necklaces
+            and bracelets for the stores that sell them, set with VVS–VS, E–F lab-grown diamonds in BIS-hallmarked 9K, 14K
+            and 18K gold.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <h3 className={`${CAPS} mb-2 text-[12.5px] text-[var(--color-text-muted)]`}>Find what you stock</h3>
+            {links}
+          </div>
+          <div>
+            <h3 className={`${CAPS} mb-2 text-[12.5px] text-[var(--color-text-muted)]`}>Questions buyers ask</h3>
+            {faq}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -155,3 +155,26 @@ The About copy in `pageShell.mjs` is restated by hand; keep it in step with
 3. Run the live URL through the Rich Results Test — `Product` will warn about a
    missing `offers`. That is expected and correct: trade pricing is only visible
    behind a buyer login, and publishing a price a crawler cannot see is cloaking.
+
+## Search landing pages
+
+Nine pages target the searches a jewellery buyer makes without knowing the
+brand ("lab grown diamond jewellery manufacturer", "... wholesale", "... Navi
+Mumbai", "lab grown diamond rings wholesale", ...). Their copy lives in
+`client/src/data/seoLandingPages.js`; their slugs and short link names in
+`client/src/data/landingSlugs.js` (read by the routes and the site footer).
+
+- Each page gets a route, a `ROUTE_SEO` entry (title, description, sitemap),
+  a prerendered HTML body with FAQPage and BreadcrumbList JSON-LD, and a line
+  in `llms.txt`.
+- The home page links to all of them and carries its own FAQPage markup; the
+  footer links to them from every page.
+- `node client/scripts/check-landing-pages.mjs` fails on drift between the two
+  files, titles over 60 or descriptions over 158 characters, a title shared by
+  any two pages on the site, pages under 250 words, or a claim the AI blog
+  guard bans. Run it after editing the copy.
+
+Add a page only for a genuinely different search intent. Near-copies (one page
+per city with the same text) read as doorway pages and can pull the whole site
+down.
+

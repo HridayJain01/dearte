@@ -47,10 +47,11 @@ for (const [key, value] of Object.entries(viteEnv)) {
 
 // Imported after the env is in place: seo.js reads process.env at module scope,
 // and a static import would be hoisted above the loop above.
-const { PLACEHOLDER_SITE_URL, SITE_URL, breadcrumbSchema, clampDescription, faqSchema, productSchema } = await import('../src/utils/seo.js');
+const { PLACEHOLDER_SITE_URL, SITE_URL, breadcrumbSchema, buildTitle, clampDescription, faqSchema, productSchema } = await import('../src/utils/seo.js');
 const { INDEXABLE_PATHS, ROUTE_SEO } = await import('../src/utils/seoRoutes.js');
 const { productDescription, productDisplayName, productTitle } = await import('../src/utils/productTitle.js');
-const { renderAboutHtml, renderEducationHtml, renderFaqHtml, renderLlmsTxt, renderProductHtml } = await import('./pageShell.mjs');
+const { renderAboutHtml, renderEducationHtml, renderFaqHtml, renderLandingHtml, renderLlmsTxt, renderProductHtml } = await import('./pageShell.mjs');
+const { LANDING_PAGES } = await import('../src/data/seoLandingPages.js');
 const {
   INDEXNOW_KEY,
   articleSchemas,
@@ -94,7 +95,8 @@ function replaceTag(html, pattern, replacement) {
 
 function buildShell(template, path, meta) {
   const canonical = `${SITE_URL}${path === '/' ? '/' : path}`;
-  const title = escapeHtml(meta.title.includes(SITE_NAME) ? meta.title : `${meta.title} | ${SITE_NAME}`);
+  // Same rule as <Seo> in the browser, so the served title and the rendered one agree.
+  const title = escapeHtml(buildTitle(meta.title));
   const description = escapeHtml(clampDescription(meta.description));
 
   let html = template;
@@ -295,6 +297,17 @@ async function writeContentPages(template, publicPaths) {
   const jobs = [];
   if (has('/about')) jobs.push({ path: '/about', body: renderAboutHtml(), schema: [] });
 
+  // Search landing pages: full text, FAQ and breadcrumb markup in the HTML itself.
+  for (const landing of LANDING_PAGES) {
+    const path = `/${landing.slug}`;
+    if (!has(path)) continue;
+    jobs.push({
+      path,
+      body: renderLandingHtml(landing, LANDING_PAGES.filter((item) => item.slug !== landing.slug)),
+      schema: [faqSchema(landing.faqs), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: landing.nav, path }])],
+    });
+  }
+
   if (has('/faq')) {
     const faqs = await fetchData('/faq');
     if (faqs?.length) {
@@ -458,7 +471,7 @@ async function main() {
     await announceNewPosts(posts);
   }
 
-  await writeFile(join(DIST, 'llms.txt'), renderLlmsTxt({ siteUrl: SITE_URL, siteName: SITE_NAME, posts, educationPaths }), 'utf8');
+  await writeFile(join(DIST, 'llms.txt'), renderLlmsTxt({ siteUrl: SITE_URL, siteName: SITE_NAME, posts, educationPaths, landingPages: LANDING_PAGES }), 'utf8');
 
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',

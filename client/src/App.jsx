@@ -8,6 +8,7 @@ import { PageBoundary } from './components/layout/PageBoundary';
 import { LoadingBlock } from './components/ui/Primitives';
 import { useAuth } from './hooks/useAuth';
 import { siteSettingsQuery } from './hooks/useSiteSettings';
+import { LANDING_SLUGS } from './data/landingSlugs';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((module) => ({ default: module.HomePage })));
 
@@ -34,6 +35,8 @@ const TestimonialsPage = lazy(() => import('./pages/ContentPages').then((module)
 const TrustedByPage = lazy(() => import('./pages/ContentPages').then((module) => ({ default: module.TrustedByPage })));
 const CareersPage = lazy(() => import('./pages/ContentPages').then((module) => ({ default: module.CareersPage })));
 const NotFoundPage = lazy(() => import('./pages/ContentPages').then((module) => ({ default: module.NotFoundPage })));
+
+const LandingPage = lazy(() => import('./pages/LandingPages').then((module) => ({ default: module.LandingPage })));
 
 const BlogListPage = lazy(() => import('./pages/BlogPages').then((module) => ({ default: module.BlogListPage })));
 const BlogPostPage = lazy(() => import('./pages/BlogPages').then((module) => ({ default: module.BlogPostPage })));
@@ -148,6 +151,10 @@ function App() {
           <Route path="testimonials" element={<GuestAccessRoute accessKey="pageTestimonials" preload={loadContentPages}><TestimonialsPage /></GuestAccessRoute>} />
           <Route path="trusted-by" element={<GuestAccessRoute accessKey="pageTrustedBrands" preload={loadContentPages}><TrustedByPage /></GuestAccessRoute>} />
           <Route path="careers" element={<CareersPage />} />
+          {/* Search landing pages: src/data/seoLandingPages.js */}
+          {LANDING_SLUGS.map((slug) => (
+            <Route key={slug} path={slug} element={<LandingPage />} />
+          ))}
           <Route path="blog" element={<BlogListPage />} />
           <Route path="blog/:slug" element={<BlogPostPage />} />
           <Route path="*" element={<NotFoundPage />} />

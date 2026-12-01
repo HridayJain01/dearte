@@ -14,10 +14,14 @@ import {
   JournalSection,
   ProductShowcase,
   ReviewCarousel,
+  SearchSection,
   StyleConfigurator,
   TradeSteps,
 } from '../components/home/HomeDesign';
 import { PopupPromo } from '../components/home/PopupPromo';
+import { FaqList, LandingLinks } from '../components/seo/SearchLinks';
+import { HOME_FAQS } from '../data/seoLandingPages';
+import { faqSchema } from '../utils/seo';
 import { Seo } from '../components/seo/Seo';
 import { routeSeo } from '../utils/seoRoutes';
 import { recentlyViewed } from '../utils/recentlyViewed';
@@ -81,7 +85,7 @@ export function HomePage() {
       {/* Organization and WebSite JSON-LD are baked into index.html so they are
           in the served HTML before React boots; only the page-level tags are
           rendered here. */}
-      <Seo {...routeSeo('/')} path="/" />
+      <Seo {...routeSeo('/')} path="/" schema={[faqSchema(HOME_FAQS)]} />
       {data && show('showPopupPromo') && <PopupPromo ads={data.popupAds} />}
       {/* Static artwork, so it paints before /site/home answers; the admin's
           banners join it as a "New" link once they arrive. */}
@@ -135,6 +139,9 @@ export function HomePage() {
       {/* Both render nothing until there is something real to show. */}
       <JournalSection />
       <InstagramSection profileUrl={siteSettings.instagram} />
+      {/* Always shown: it is the page's plain-words answer to what De Arté is,
+          which is what search engines rank it on. */}
+      <SearchSection faq={<FaqList faqs={HOME_FAQS} />} links={<LandingLinks columns="sm:grid-cols-2" />} />
       {show('showCTABanner') && <ApplyBand whatsapp={siteSettings.whatsapp} />}
     </>
   );

@@ -2,6 +2,7 @@ import { ChevronDown, Gem, Heart, Home, Menu, Search, ShoppingBag, User, Message
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { EDUCATION_ROUTES, NAV_LINKS, TRUST_LINKS } from '../../utils/constants';
+import { LANDING_LINKS } from '../../data/landingSlugs';
 import { useCollections, useNavCategories } from '../../hooks/useProducts';
 import { brandLogoAlt, brandLogoUrl } from '../../utils/brandLogo';
 import { useAuth } from '../../hooks/useAuth';
@@ -626,7 +627,7 @@ export function AppLayout() {
         {/* The trailing padding sits on the grid, not the footer: .safe-bottom-pad
             is unlayered CSS and would win over a padding utility here. It keeps
             the last row clear of the fixed WhatsApp button at the end of the page. */}
-        <div className="page-shell grid grid-cols-2 gap-x-4 gap-y-5 pb-10 sm:gap-10 sm:pb-0 lg:grid-cols-[1fr_0.65fr_0.65fr_0.8fr_1fr]">
+        <div className="page-shell grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-10 lg:grid-cols-[1fr_0.65fr_0.65fr_0.8fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
             <img src={brandLogoUrl} alt={brandLogoAlt} className="h-10 w-auto brightness-0 invert sm:h-12" loading="lazy" decoding="async" />
             <p className="mt-3 max-w-xs font-serif text-2xl leading-tight sm:mt-5 sm:text-3xl">Fine jewellery, consciously crafted.</p>
@@ -692,6 +693,20 @@ export function AppLayout() {
             </Button>
           </div>
         </div>
+
+        {/* Every page links to the search landing pages: internal links are how
+            search engines learn which pages matter and what they are about.
+            The bottom padding keeps the last row clear of the WhatsApp button. */}
+        <nav aria-label="Lab-grown diamond jewellery" className="page-shell mt-7 border-t border-white/15 pb-10 pt-5 sm:mt-12 sm:pb-0 sm:pt-8">
+          <p className="lux-label mb-2 !text-[var(--color-accent)] sm:mb-3">Lab-grown diamond jewellery</p>
+          <ul className="flex flex-wrap gap-x-5 text-sm text-white/80">
+            {LANDING_LINKS.map((link) => (
+              <li key={link.slug}>
+                <Link to={`/${link.slug}`} className="inline-flex min-h-10 items-center hover:text-white">{link.nav}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </footer>
 
       {actionBarPage ? null : (
