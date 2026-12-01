@@ -490,3 +490,213 @@ html:has(.bottom-sheet[open]) {
     transition: none;
   }
 }
+
+/* ── Home hero: the necklace ("Brilliance, grown.") ───────────────────────────
+   The necklace is a photo on white; multiply drops the white into the page
+   colour and the radial mask feathers its edges. The copy and buttons sit in
+   the necklace's curve, so the picture is sized per breakpoint to keep the
+   centre pendant clear of them:
+     phone      (< 768) copy, then the necklace cropped wide, then the buttons
+     tablet     necklace at 140vw, buttons side by side
+     desktop    the design: necklace up to 1240px, buttons stacked from 1280 */
+@keyframes heroDrape {
+  from { opacity: 0; transform: translateY(-36px); }
+  to { opacity: 1; transform: none; }
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-primary-bg);
+}
+
+.home-hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-hero-copy,
+.home-hero-ctas {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  animation: heroLine 1.2s var(--ease-lux) 0.5s both;
+}
+
+.home-hero-copy {
+  width: min(560px, 100%);
+  padding: 2rem 20px 0;
+}
+
+.home-hero-necklace {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.home-hero-necklace img {
+  flex: none;
+  /* Capped so the main button stays on the first screen of a large phone. */
+  width: min(150%, 760px);
+  max-width: none;
+  height: auto;
+  margin: -9% 0 -6%;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%);
+  animation: heroDrape 1.8s var(--ease-lux) both;
+}
+
+.home-hero-ctas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0 20px 2rem;
+}
+
+.home-hero-news {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px 1.5rem;
+}
+
+.home-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.home-hero-facts li {
+  padding: 0.9rem 0.75rem;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.home-hero-facts li:nth-child(odd) {
+  border-right: 1px solid var(--color-border);
+}
+
+.home-hero-facts li:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Short phones (iPhone SE and smaller): a smaller necklace keeps the main
+   button above the tab bar on the first screen. */
+@media (max-width: 767px) and (max-height: 760px) {
+  .home-hero-copy {
+    padding-top: 1.25rem;
+  }
+
+  .home-hero-necklace img {
+    width: 110%;
+  }
+}
+
+@media (min-width: 768px) {
+  .home-hero-stage {
+    height: 90vw;
+    max-height: 860px;
+  }
+
+  .home-hero-necklace {
+    position: absolute;
+    inset: 0;
+  }
+
+  .home-hero-necklace img {
+    width: 140vw;
+    margin: -1% 0 0;
+    align-self: flex-start;
+  }
+
+  .home-hero-copy {
+    padding-top: clamp(56px, 10vw, 104px);
+  }
+
+  .home-hero-ctas {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.75rem;
+    width: auto;
+    margin-top: 1.75rem;
+    padding: 0;
+  }
+
+  .home-hero-facts {
+    display: flex;
+    justify-content: space-around;
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .home-hero-facts li,
+  .home-hero-facts li:nth-child(odd),
+  .home-hero-facts li:nth-child(-n + 2) {
+    border: 0;
+    padding: 1.25rem 0.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero-stage {
+    height: clamp(560px, 62vw, 760px);
+  }
+
+  .home-hero-necklace img {
+    width: min(1240px, 104%);
+  }
+}
+
+/* Small laptops: the buttons still sit side by side, so the necklace opens wider. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home-hero-stage {
+    height: 70vw;
+    max-height: 860px;
+  }
+
+  .home-hero-necklace img {
+    width: 118vw;
+  }
+}
+
+@media (min-width: 1024px) {
+
+  .home-hero-copy {
+    padding-top: clamp(110px, 12vw, 170px);
+  }
+
+  .home-hero-facts {
+    justify-content: space-between;
+    padding-inline: max(20px, calc((100vw - var(--container)) / 2));
+  }
+}
+
+@media (min-width: 1280px) {
+  .home-hero-ctas {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-copy,
+  .home-hero-ctas,
+  .home-hero-necklace img {
+    animation: none;
+  }
+}

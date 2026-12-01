@@ -3757,16 +3757,16 @@ export function AdminConfigPage() {
         <div className="grid gap-4 md:grid-cols-3">
           {[
             { key: 'showPopupPromo', label: 'Popup Promo' },
-            { key: 'showHeroSlider', label: 'Hero Slider' },
-            { key: 'showBrandExpression', label: 'Brand Expression' },
-            { key: 'showProcessImage', label: 'Process Image' },
-            { key: 'showCollections', label: 'Collections Showcase' },
-            { key: 'showBestSellers', label: 'Best Sellers' },
+            { key: 'showHeroSlider', label: 'Hero (necklace)' },
+            { key: 'showBrandExpression', label: 'Brand statement' },
+            { key: 'showProcessImage', label: 'Ordering in four steps' },
+            { key: 'showCollections', label: 'Collections & categories' },
+            { key: 'showBestSellers', label: 'Best sellers & style configurator' },
             { key: 'showNewArrivals', label: 'New Arrivals' },
             { key: 'showTestimonials', label: 'Testimonials' },
             { key: 'showEvents', label: 'Events' },
             { key: 'showTrustedBrands', label: 'Trusted Brands' },
-            { key: 'showCTABanner', label: 'CTA Banner' },
+            { key: 'showCTABanner', label: 'Trade account / WhatsApp band' },
           ].map((field) => (
             <label key={field.key} className="flex items-center space-x-3 cursor-pointer">
               <input

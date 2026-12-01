@@ -3,36 +3,28 @@ import { useHomePage } from '../hooks/useProducts';
 import { siteSettingsQuery } from '../hooks/useSiteSettings';
 import { useAuth } from '../hooks/useAuth';
 import { LoadingBlock, PageError } from '../components/ui/Primitives';
+import { EventsRail, ProductRail, TrustedBrandGrid } from '../components/home/HomeSections';
 import {
-  BrandExpressionFrame,
-  CollectionsShowcase,
-  CTABanner,
-  EventsRail,
-  HeroSlider,
-  ProcessImageFrame,
-  ProductRail,
-  TestimonialRail,
-  TrustedBrandGrid,
-} from '../components/home/HomeSections';
+  ApplyBand,
+  BrandStatement,
+  CategoryGrid,
+  CollectionsIndex,
+  HeroNecklace,
+  InstagramSection,
+  JournalSection,
+  ProductShowcase,
+  ReviewCarousel,
+  StyleConfigurator,
+  TradeSteps,
+} from '../components/home/HomeDesign';
 import { PopupPromo } from '../components/home/PopupPromo';
-import { JournalRail } from '../components/blog/JournalRail';
-import { InstagramRail } from '../components/home/InstagramRail';
 import { Seo } from '../components/seo/Seo';
 import { routeSeo } from '../utils/seoRoutes';
 import { recentlyViewed } from '../utils/recentlyViewed';
 
-// Stand-ins for the data-driven sections, sized like what replaces them so the
+// Stand-in for the data-driven sections, sized like what replaces them so the
 // sections below don't jump when /site/home lands. Same pulse blocks as the
 // product grid skeleton.
-function HeroSkeleton() {
-  return (
-    <div
-      aria-hidden
-      className="h-[70svh] animate-pulse bg-[var(--color-surface-alt)] lg:h-[calc(88svh-6.5rem)]"
-    />
-  );
-}
-
 function RailSkeleton() {
   return (
     <div className="page-shell py-8 sm:py-20" aria-busy="true" aria-label="Loading products">
@@ -78,7 +70,12 @@ export function HomePage() {
 
   const guestAccess = siteSettings.guestAccess || {};
   const show = (section) => user || guestAccess[section] !== false;
+  // Collections are read off the styles the home payload already carries.
+  const homeProducts = data ? [...(data.bestSellers || []), ...(data.newArrivals || [])] : [];
 
+  // Section order follows the 2026 design. The admin's guest toggles keep their
+  // meaning: Brand Expression is the brand statement, Process Image the four
+  // ordering steps, Collections Showcase the collections and categories.
   return (
     <>
       {/* Organization and WebSite JSON-LD are baked into index.html so they are
@@ -86,59 +83,59 @@ export function HomePage() {
           rendered here. */}
       <Seo {...routeSeo('/')} path="/" />
       {data && show('showPopupPromo') && <PopupPromo ads={data.popupAds} />}
-      {show('showHeroSlider') && (data ? <HeroSlider banners={data.banners} products={data.bestSellers} /> : <HeroSkeleton />)}
-      {show('showBrandExpression') && <BrandExpressionFrame />}
-      {show('showProcessImage') && <ProcessImageFrame />}
-      {show('showCollections') && <CollectionsShowcase />}
+      {/* Static artwork, so it paints before /site/home answers; the admin's
+          banners join it as a "New" link once they arrive. */}
+      {show('showHeroSlider') && <HeroNecklace banners={data?.banners} />}
+      {show('showBrandExpression') && <BrandStatement />}
+      {show('showCollections') && (data ? <CollectionsIndex products={homeProducts} /> : <RailSkeleton />)}
+      {show('showCollections') && <CategoryGrid />}
       {show('showBestSellers') &&
         (data ? (
-          <ProductRail
-            title="Best Sellers"
-            description="Curated favorites and everyday classics."
+          <ProductShowcase
+            title="What stores reorder most"
+            description={user ? 'Our current best sellers.' : 'Our current best sellers. Open a trade account to order.'}
             products={data.bestSellers}
             link="/products?sort=best-sellers"
-            bgClass="bg-[var(--color-primary-bg)]"
+            filterable
           />
         ) : (
           <RailSkeleton />
         ))}
-      {show('showNewArrivals') &&
-        (data ? (
-          <ProductRail
-            title="New Arrivals"
-            description="Fresh silhouettes and trending pieces."
-            products={data.newArrivals}
-            link="/products?sort=new-arrivals"
-            bgClass="bg-[var(--color-surface-alt)]"
-          />
-        ) : (
-          <RailSkeleton />
-        ))}
+      {show('showBestSellers') && data && <StyleConfigurator products={data.bestSellers} />}
+      {show('showNewArrivals') && data && (
+        <ProductShowcase
+          title={<>New <em>this season</em></>}
+          description="Fresh silhouettes and trending pieces."
+          products={data.newArrivals}
+          link="/products?sort=new-arrivals"
+          className="bg-[var(--color-surface)]"
+        />
+      )}
+      {/* Buyers with an account already know how ordering works. */}
+      {!user && show('showProcessImage') && <TradeSteps />}
+      {data && show('showTestimonials') && <ReviewCarousel testimonials={data.testimonials} />}
       {/* Personal to this browser, so it needs no admin toggle; empty on a first visit. */}
       <ProductRail
         title="Recently Viewed"
         description="Pick up where you left off."
         products={recentlyViewed(user?.id).slice(0, 8)}
       />
-      {data && show('showTestimonials') && <TestimonialRail testimonials={data.testimonials} />}
       {data && show('showEvents') && <EventsRail events={data.events} />}
-      {data && show('showTrustedBrands') && (
+      {data && show('showTrustedBrands') && data.trustedBrands?.length ? (
         <section className="page-shell section-gap">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="lux-heading text-[1.75rem] sm:text-4xl md:text-5xl">Brands that keep coming back.</h2>
-              <p className="mt-4 text-base text-[var(--color-text)]">The houses and retail partners who return to De Arté, season after season.</p>
-            </div>
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-[2.25rem] font-light leading-none text-[var(--color-primary)] sm:text-5xl">Brands that keep coming back.</h2>
+            <p className="mt-4 text-base text-[var(--color-text-muted)]">The houses and retail partners who return to De Arté, season after season.</p>
           </div>
           <div className="mt-8">
             <TrustedBrandGrid brands={data.trustedBrands} />
           </div>
         </section>
-      )}
-      {/* Renders nothing until the blog has posts. */}
-      <JournalRail />
-      <InstagramRail profileUrl={siteSettings.instagram} />
-      {show('showCTABanner') && <CTABanner />}
+      ) : null}
+      {/* Both render nothing until there is something real to show. */}
+      <JournalSection />
+      <InstagramSection profileUrl={siteSettings.instagram} />
+      {show('showCTABanner') && <ApplyBand whatsapp={siteSettings.whatsapp} />}
     </>
   );
 }
