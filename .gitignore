@@ -28,3 +28,6 @@ server/scripts/backup-*.json
 
 # /brag launch videos
 brag-output*/
+
+# Photos staged for the Google Business Profile, not part of the site
+gbp-photos/
