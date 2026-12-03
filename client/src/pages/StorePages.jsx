@@ -895,7 +895,7 @@ export function ProductDetailPage() {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="h-[240px] w-full object-cover sm:h-[500px] lg:h-[620px]"
+                  className="h-[300px] w-full bg-[var(--color-surface)] object-contain p-3 sm:h-[520px] sm:p-6 lg:h-[620px]"
                 />
               </TransformComponent>
             </TransformWrapper>
@@ -910,7 +910,7 @@ export function ProductDetailPage() {
                   alt={`${displayName} view ${index + 1}`}
                   loading="lazy"
                   decoding="async"
-                  className="h-14 w-full object-cover sm:h-24"
+                  className="h-14 w-full bg-[var(--color-surface)] object-contain p-1 sm:h-24 sm:p-1.5"
                 />
               </button>
             ))}
@@ -1212,7 +1212,7 @@ function CartLine({ item, onUpdate, onRemove }) {
           <img
             src={cdnImage(image, 240)}
             alt={`${productDisplayName(product)}${customization.goldColor ? ` in ${customization.goldColor}` : ''}`}
-            className="h-16 w-16 object-cover sm:h-28 sm:w-28"
+            className="h-16 w-16 bg-[var(--color-surface)] object-contain sm:h-28 sm:w-28"
           />
           {customization.goldColor ? (
             <span
@@ -1654,7 +1654,7 @@ export function WishlistPage() {
                 <img
                   src={cdnImage(item.product.images[0], 640)}
                   alt={productDisplayName(item.product)}
-                  className="mb-2.5 h-36 w-full object-cover transition duration-300 hover:opacity-90 sm:mb-4 sm:h-72"
+                  className="mb-2.5 h-36 w-full bg-[var(--color-surface)] object-contain p-2 transition duration-300 hover:opacity-90 sm:mb-4 sm:h-72 sm:p-4"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1746,7 +1746,7 @@ export function CataloguePage() {
               >
                 <div className="mb-4 grid grid-cols-3 gap-3">
                   {catalogue.products.slice(0, 3).map((product) => (
-                    <img key={product.id} src={cdnImage(product.images[0], 400)} alt={productDisplayName(product)} className="h-32 w-full object-cover" loading="lazy" decoding="async" />
+                    <img key={product.id} src={cdnImage(product.images[0], 400)} alt={productDisplayName(product)} className="h-32 w-full bg-[var(--color-surface)] object-contain p-1.5" loading="lazy" decoding="async" />
                   ))}
                 </div>
                 <h3 className="text-2xl font-semibold text-[var(--color-text)]">{catalogue.name}</h3>
@@ -1896,7 +1896,7 @@ function OrderHistoryRow({ order, downloading, onDownload }) {
                   <img
                     src={cdnImage(variantImage(item.product, item.customization) || item.product?.media?.[0]?.secureUrl, 96)}
                     alt={productDisplayName(item.product) || 'Product'}
-                    className="h-12 w-12 flex-shrink-0 border border-[var(--color-border)] object-cover"
+                    className="h-12 w-12 flex-shrink-0 border border-[var(--color-border)] bg-[var(--color-surface)] object-contain"
                     loading="lazy"
                     decoding="async"
                   />

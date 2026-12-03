@@ -33,7 +33,7 @@ export function CartToast({ id, product, customization, lineCount = 1, pieceCoun
     <div className="pointer-events-auto flex w-[min(21rem,calc(100vw-2rem))] items-start gap-3 border border-[var(--color-border-active)] bg-[var(--color-surface)] p-3 shadow-[0_24px_48px_-24px_rgba(58,26,40,0.45)]">
       {image ? (
         <div className="relative shrink-0">
-          <img src={cdnImage(image, 112)} alt="" className="h-14 w-14 object-cover" loading="lazy" decoding="async" />
+          <img src={cdnImage(image, 112)} alt="" className="h-14 w-14 bg-[var(--color-surface)] object-contain" loading="lazy" decoding="async" />
           {customization?.goldColor ? (
             <span
               className="absolute bottom-1 right-1 h-2.5 w-2.5 border border-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
